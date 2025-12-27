@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Finance Tracker — Single File App</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root{
+      --accent:#0f766e;
+      --muted:#94a3b8;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --danger:#ef4444;
+    }
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{margin:0;background:var(--bg);color:#0f172a;min-height:100vh;display:flex;gap:20px}
+    .sidebar{
+      width:220px;background:#1e293b;color:white;padding:20px 16px;min-height:100vh;
+    }
+    .sidebar h2{margin:0 0 20px;font-size:1.2rem;text-align:center}
+    .sidebar ul{list-style:none;padding:0;margin:0}
+    .sidebar li{margin:14px 0;display:flex;align-items:center;gap:10px;cursor:pointer}
+    .sidebar li:hover{color:#10b981;transform:translateX(6px);transition:all .15s}
+    .main{
+      flex:1;padding:18px 30px 40px;min-height:100vh;
+    }
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    header h1{margin:0;font-size:1.4rem}
+    .tabs{display:flex;gap:8px}
+    .tab-btn{
+      background:white;
+      border:1px solid #e6eef0;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      box-shadow:0 2px 4px rgba(2,6,23,0.1);
+      transition:all 0.2s ease-in-out;
+      color:#0f172a;
+    }
+    .tab-btn:hover{
+      box-shadow:0 4px 8px rgba(2,6,23,0.15);
+      transform:translateY(-1px);
+      border-color:var(--accent);
+    }
+    .tab-btn.active{
+      background:var(--accent);
+      color:white;
+      border-color:var(--accent);
+      box-shadow:0 2px 6px rgba(15, 118, 110, 0.3);
+    }
+    .top-row{display:flex;gap:18px;align-items:flex-start}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);flex:1}
+    .card.small{max-width:260px}
+    .muted{color:var(--muted);font-size:0.9rem}
+    .form-row{display:flex;gap:12px;margin-top:10px}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid #e6eef0;font-size:0.95rem;width:100%}
+    input[type=number]{-moz-appearance:textfield}
+    label{font-weight:600;font-size:0.95rem}
+    button{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+    .flex-col{display:flex;flex-direction:column}
+    .hidden{display:none}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:10px;border-bottom:1px solid #eef2f7;text-align:left}
+    th{background:#f1f7f7}
+    .feedback{margin-top:12px;padding:12px;border-radius:8px;background:#e6fffa;border:1px solid #c6f7ec;color:#064e3b}
+    .danger{background:#fff4f4;border:1px solid #ffd6d6;color:var(--danger)}
+    .controls{display:flex;gap:8px;align-items:center}
+    .footer{margin-top:30px;color:var(--muted);font-size:0.9rem}
+    .small-muted{font-size:0.85rem;color:var(--muted)}
+    .chart-wrap{margin-top:14px;padding:12px;background:linear-gradient(180deg,#fff,#fbffff);border-radius:10px}
+    .center{display:flex;justify-content:center;align-items:center}
+    @media (max-width:900px){
+      body{flex-direction:column}
+      .sidebar{width:100%;min-height:auto;display:flex;overflow:auto}
+      .main{padding:12px}
+      .top-row{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+  
+  <aside class="sidebar">
+    <h2><i class="fa-solid fa-wallet"></i> Finance Tracker</h2>
+    <ul>
+      <li data-tab="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+      <li data-tab="add"><i class="fa-solid fa-plus"></i> Add Transaction</li>
+      <li data-tab="weekly"><i class="fa-solid fa-calendar-week"></i> Weekly Report</li>
+      <li id="clearStorage" style="margin-top:20px;color:#f8d7da;cursor:pointer"><i class="fa-solid fa-trash"></i> Clear All Data</li>
+    </ul>
+
+    <div style="margin-top:24px">
+      <div class="small-muted">Monthly budget</div>
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+        <input id="budgetInput" type="number" placeholder="₹ 20000" style="flex:1" />
+        <button id="setBudgetBtn">Set</button>
+      </div>
+      <div id="budgetSummary" class="small-muted" style="margin-top:8px">Remaining: ₹0</div>
+    </div>
+  </aside>
+
+
+  <main class="main">
+    <header>
+      <h1>Personal Finance Dashboard</h1>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="tab-btn" data-tab="add">Add Transaction</button>
+        <button class="tab-btn" data-tab="weekly">Weekly Report</button>
+      </div>
+    </header>
+
+    <section id="dashboard" class="page">
+      <div class="top-row">
+        <div class="card small">
+          <div class="muted">Monthly Budget</div>
+          <div style="font-size:1.4rem;font-weight:700;margin-top:6px" id="displayBudget">₹0</div>
+          <div class="small-muted" style="margin-top:8px">Remaining: <span id="displayRemaining">₹0</span></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="muted">Income vs Expense (last 30 days)</div>
+              <div style="font-weight:700;font-size:1rem">Cash flow</div>
+            </div>
+            <div class="small-muted" id="lastUpdated"></div>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="flowChart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:18px;margin-top:18px;flex-wrap:wrap">
+        <div class="card" style="flex:2;min-width:300px">
+          <div class="muted">Transactions (latest 10)</div>
+          <table id="recentTable">
+            <thead>
+              <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card" style="min-width:280px;flex:1">
+          <div class="muted">Category Breakdown (last 30 days)</div>
+          <div class="chart-wrap">
+            <canvas id="catChart" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+ 
+    <section id="add" class="page hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="muted">Add Transaction</div>
+            <div style="font-weight:700">Create income or expense</div>
+          </div>
+          <div class="small-muted">Tip: Set monthly budget on the left</div>
+        </div>
+
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="flex-col">
+            <label for="dateInput">Date</label>
+            <input id="dateInput" type="date" />
+          </div>
+
+          <div class="flex-col">
+            <label for="typeInput">Type</label>
+            <select id="typeInput">
+              <option value="">Select</option>
+              <option value="Income">Income</option>
+              <option value="Expense">Expense</option>
+            </select>
+          </div>
+
+          <div class="flex-col">
+            <label for="categoryInput">Category</label>
+            <select id="categoryInput">
+              <option>Food & Dining</option>
+              <option>Transportation</option>
+              <option>Utilities & Bills</option>
+              <option>Shopping</option>
+              <option>Entertainment</option>
+              <option>Healthcare</option>
+              <option>Education</option>
+              <option>Rent / Housing</option>
+              <option>Miscellaneous</option>
+              <option>Salary</option>
+              <option>Freelance / Business</option>
+              <option>Investment Returns</option>
+              <option>Gifts / Others</option>
+            </select>
+          </div>
+
+          <div class="flex-col">
+            <label for="amountInput">Amount (₹)</label>
+            <input id="amountInput" type="number" placeholder="e.g. 500" />
+          </div>
+
+          <div style="grid-column:1 / -1" class="flex-col">
+            <label for="noteInput">Note (optional)</label>
+            <input id="noteInput" type="text" placeholder="e.g. lunch, salary" />
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <button id="addBtn">Add Transaction</button>
+          <button id="exportCsv" style="background:#0b6f9a">Export CSV</button>
+          <div class="small-muted" style="margin-left:auto">Remaining: <strong id="remainInline">₹0</strong></div>
+        </div>
+
+        <div id="feedbackBox" class="feedback hidden"></div>
+
+      </div>
+    </section>
+
+
+    <section id="weekly" class="page hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="muted">Weekly Report</div>
+            <div style="font-weight:700">Last 7 days analysis</div>
+          </div>
+          <div class="small-muted" id="weekRange"></div>
+        </div>
+
+        <div style="margin-top:12px" id="weeklySummary">
+        
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="muted">Detailed Transactions (last 7 days)</div>
+          <table id="weeklyTable">
+            <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+   
+  </main>
+
+<script>
+
+const LS_KEY = 'pf_transactions_v1';
+const LS_BUDGET = 'pf_budget_v1';
+
+let transactions = []; 
+let monthlyBudget = 0;
+let remainingBudget = 0;
+
+function loadFromStorage(){
+  const raw = localStorage.getItem(LS_KEY);
+  transactions = raw ? JSON.parse(raw) : [];
+  const b = localStorage.getItem(LS_BUDGET);
+  monthlyBudget = b ? Number(b) : 0;
+  // compute remaining budget: start = monthlyBudget + totalIncome - totalExpense
+  const totals = transactions.reduce((acc,t)=>{
+    if(t.type==='Income') acc.income+=Number(t.amount);
+    else acc.expense+=Number(t.amount);
+    return acc;
+  },{income:0,expense:0});
+  remainingBudget = monthlyBudget + totals.income - totals.expense;
+}
+
+/* -------------------------
+  Save to storage
+----------------------------*/
+function saveToStorage(){
+  localStorage.setItem(LS_KEY, JSON.stringify(transactions));
+  localStorage.setItem(LS_BUDGET, String(monthlyBudget));
+}
+
+/* -------------------------
+  Utility: format date YYYY-MM-DD -> readable
+----------------------------*/
+function prettyDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString();
+}
+
+/* -------------------------
+  Budget UI
+----------------------------*/
+const budgetInput = document.getElementById('budgetInput');
+const setBudgetBtn = document.getElementById('setBudgetBtn');
+const displayBudget = document.getElementById('displayBudget');
+const displayRemaining = document.getElementById('displayRemaining');
+const budgetSummary = document.getElementById('budgetSummary');
+
+setBudgetBtn.addEventListener('click', ()=>{
+  const val = Number(budgetInput.value);
+  if(!val || val < 0){ alert('Enter a valid budget'); return; }
+  monthlyBudget = val;
+  // recompute remainingBudget keeping existing transactions
+  const totals = transactions.reduce((acc,t)=>{
+    if(t.type==='Income') acc.income+=Number(t.amount);
+    else acc.expense+=Number(t.amount);
+    return acc;
+  },{income:0,expense:0});
+  remainingBudget = monthlyBudget + totals.income - totals.expense;
+  saveToStorage();
+  refreshUI();
+});
+
+/* -------------------------
+  Event: Clear storage
+----------------------------*/
+document.getElementById('clearStorage').addEventListener('click', ()=>{
+  if(confirm('Delete all saved transactions and budget? This cannot be undone.')){
+    localStorage.removeItem(LS_KEY);
+    localStorage.removeItem(LS_BUDGET);
+    transactions = [];
+    monthlyBudget = 0;
+    remainingBudget = 0;
+    refreshUI();
+  }
+});
+
+/* -------------------------
+  Tab navigation
+----------------------------*/
+const tabBtns = document.querySelectorAll('.tab-btn');
+const sideBtns = document.querySelectorAll('.sidebar li[data-tab]');
+tabBtns.forEach(b=>b.addEventListener('click', ()=>openTab(b.dataset.tab)));
+sideBtns.forEach(s=>s.addEventListener('click', ()=>openTab(s.dataset.tab)));
+
+function openTab(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  const el = document.getElementById(name);
+  if(el) el.classList.remove('hidden');
+  tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab===name));
+}
+
+/* -------------------------
+  Add transaction logic & UI hookup
+----------------------------*/
+const dateInput = document.getElementById('dateInput');
+const typeInput = document.getElementById('typeInput');
+const categoryInput = document.getElementById('categoryInput');
+const amountInput = document.getElementById('amountInput');
+const noteInput = document.getElementById('noteInput');
+const addBtn = document.getElementById('addBtn');
+const feedbackBox = document.getElementById('feedbackBox');
+const remainInline = document.getElementById('remainInline');
+
+addBtn.addEventListener('click', handleAddTransaction);
+
+function handleAddTransaction(){
+  const date = dateInput.value || new Date().toISOString().substring(0,10);
+  const type = typeInput.value;
+  const category = categoryInput.value;
+  const amount = Number(amountInput.value);
+  const note = noteInput.value || '';
+
+  if(!type || !amount || amount <= 0){
+    alert('Please choose Type and enter a valid amount.');
+    return;
+  }
+
+  const tx = { dateISO: date, type, category, amount: Number(amount), note };
+  transactions.push(tx);
+
+  // Update remaining budget:
+  if(type === 'Income') remainingBudget += amount;
+  else remainingBudget -= amount;
+
+  saveToStorage();
+  refreshUI();
+
+  // Show mindful feedback (algorithm from user)
+  generateMindfulFeedback(amount, category);
+
+  // Clear inputs
+  amountInput.value=''; noteInput.value='';
+}
+
+/* -------------------------
+  Mindful feedback algorithm (from user)
+----------------------------*/
+function generateMindfulFeedback(amount, category){
+  let msg = '';
+  const ratio = monthlyBudget ? (amount / monthlyBudget) : 0;
+  const dailyLimit = monthlyBudget ? (monthlyBudget / 30) : 0;
+
+  if (monthlyBudget && amount > dailyLimit) {
+    msg += `⚠️ That’s above your daily safe limit of ₹${(dailyLimit).toFixed(0)}. `;
+  }
+
+  if (monthlyBudget && ratio > 0.1) {
+    msg += `This single purchase is more than 10% of your total budget. Think twice next time! `;
+  }
+
+  if (monthlyBudget && remainingBudget < monthlyBudget * 0.25) {
+    msg += `💡 You're entering the critical 25% zone of your budget. Try to slow down your spending.`;
+  }
+
+  if (!msg) msg = '✔ Good choice. Keep spending mindfully!';
+
+  feedbackBox.classList.remove('hidden');
+  feedbackBox.classList.remove('danger');
+  feedbackBox.innerText = msg;
+  // If expense is extremely large, style as danger
+  if(amount > (monthlyBudget*0.5)) {
+    feedbackBox.classList.add('danger');
+  }
+}
+
+/* -------------------------
+  Dashboard: Charts & recent table
+----------------------------*/
+let flowChart=null, catChart=null;
+
+function buildCharts(){
+  const ctxFlow = document.getElementById('flowChart').getContext('2d');
+  const ctxCat = document.getElementById('catChart').getContext('2d');
+
+  // Destroy previous if exists
+  if(flowChart) flowChart.destroy();
+  if(catChart) catChart.destroy();
+
+  // Prepare data for last 30 days
+  const today = new Date();
+  const startDate = new Date();
+  startDate.setDate(today.getDate() - 29); // last 30 days inclusive
+  const mapDates = {};
+  for(let i=0;i<30;i++){
+    const d = new Date(startDate); d.setDate(startDate.getDate()+i);
+    const key = d.toISOString().substring(0,10);
+    mapDates[key] = { income:0, expense:0 };
+  }
+  transactions.forEach(t=>{
+    if(t.dateISO in mapDates){
+      if(t.type==='Income') mapDates[t.dateISO].income += Number(t.amount);
+      else mapDates[t.dateISO].expense += Number(t.amount);
+    }
+  });
+
+  const labels = Object.keys(mapDates);
+  const incomes = labels.map(l=>mapDates[l].income);
+  const expensesArr = labels.map(l=>mapDates[l].expense);
+
+  flowChart = new Chart(ctxFlow, {
+    type: 'bar',
+    data: {
+      labels: labels.map(l => (new Date(l)).toLocaleDateString()),
+      datasets: [
+        { label: 'Income', data: incomes, stack: 'stack1' },
+        { label: 'Expense', data: expensesArr, stack: 'stack1' }
+      ]
+    },
+    options: {
+      responsive:true,
+      plugins:{
+        legend:{position:'top'}
+      },
+      scales:{
+        x:{ticks:{maxRotation:45,minRotation:0}},
+        y:{beginAtZero:true}
+      }
+    }
+  });
+
+  // Category pie for last 30 days
+  const catTotals = {};
+  transactions.forEach(t=>{
+    // only last 30 days
+    const dt = new Date(t.dateISO);
+    if( (new Date() - dt) / (1000*60*60*24) <= 30 ){
+      if(!catTotals[t.category]) catTotals[t.category]=0;
+      if(t.type === 'Expense') catTotals[t.category] += Number(t.amount);
+    }
+  });
+  const catLabels = Object.keys(catTotals);
+  const catData = catLabels.map(k=>catTotals[k]);
+
+  catChart = new Chart(ctxCat, {
+    type: 'pie',
+    data: {
+      labels: catLabels.length ? catLabels : ['No data'],
+      datasets: [{ data: catData.length ? catData : [1] }]
+    },
+    options:{responsive:true,plugins:{legend:{position:'right'}}}
+  });
+
+  document.getElementById('lastUpdated').innerText = `Updated ${new Date().toLocaleString()}`;
+}
+
+/* -------------------------
+  Render recent transactions
+----------------------------*/
+function renderRecent(){
+  const tbody = document.querySelector('#recentTable tbody');
+  tbody.innerHTML = '';
+  const recent = [...transactions].reverse().slice(0,10);
+  recent.forEach(t=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${prettyDate(t.dateISO)}</td>
+                    <td>${t.type}</td>
+                    <td>${t.category}</td>
+                    <td>₹${Number(t.amount).toLocaleString()}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+
+function generateWeeklyReport(){
+  const now = new Date();
+  const oneWeekAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6); // inclusive of today (7 days)
+  const oneWeekISO = oneWeekAgo.toISOString().substring(0,10);
+  const weekly = transactions.filter(t => t.dateISO >= oneWeekISO);
+
+  const totals = { income:0, expense:0 };
+  const categories = {};
+  weekly.forEach(t=>{
+    if(t.type==='Income') totals.income += Number(t.amount);
+    else totals.expense += Number(t.amount);
+    if(!categories[t.category]) categories[t.category] = 0;
+    if(t.type==='Expense') categories[t.category] += Number(t.amount);
+  });
+
+  const summaryDiv = document.getElementById('weeklySummary');
+  summaryDiv.innerHTML = `
+    <div style="display:flex;gap:12px;">
+      <div style="flex:1;padding:12px;background:#fff;border-radius:8px">
+        <div class="muted">Total Income (7d)</div>
+        <div style="font-weight:700;margin-top:6px">₹${totals.income.toLocaleString()}</div>
+      </div>
+      <div style="flex:1;padding:12px;background:#fff;border-radius:8px">
+        <div class="muted">Total Expense (7d)</div>
+        <div style="font-weight:700;margin-top:6px">₹${totals.expense.toLocaleString()}</div>
+      </div>
+      <div style="flex:1;padding:12px;background:#fff;border-radius:8px">
+        <div class="muted">Net (Income - Expense)</div>
+        <div style="font-weight:700;margin-top:6px">₹${(totals.income - totals.expense).toLocaleString()}</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:12px;background:#fff;border-radius:8px">
+      <div class="muted">Category breakdown (expenses only)</div>
+      <div style="margin-top:8px">
+        ${Object.keys(categories).length ? Object.keys(categories).map(k=>`<div style="display:flex;justify-content:space-between;padding:6px 0"><div>${k}</div><div>₹${categories[k].toLocaleString()}</div></div>`).join('') : '<div class="small-muted">No expenses in the last 7 days.</div>'}
+      </div>
+    </div>
+  `;
+
+  const tbody = document.querySelector('#weeklyTable tbody');
+  tbody.innerHTML = weekly.length ? weekly.map(t=>`<tr>
+    <td>${prettyDate(t.dateISO)}</td>
+    <td>${t.type}</td>
+    <td>${t.category}</td>
+    <td>₹${Number(t.amount).toLocaleString()}</td>
+    <td>${t.note||''}</td>
+  </tr>`).join('') : '<tr><td colspan="5" class="small-muted">No transactions found in the last 7 days.</td></tr>';
+
+  // update week range display
+  document.getElementById('weekRange').innerText = `${oneWeekISO} → ${new Date().toISOString().substring(0,10)}`;
+
+  // Advice
+  const adviceDiv = document.createElement('div');
+  adviceDiv.style.marginTop = '12px';
+  adviceDiv.style.padding = '12px';
+  adviceDiv.style.borderRadius = '8px';
+  const spendingTooQuickly = totals.expense > (monthlyBudget/4 || Infinity);
+  adviceDiv.className = spendingTooQuickly ? 'danger' : '';
+  adviceDiv.innerText = spendingTooQuickly ? 'You are spending too quickly for your monthly budget. Try controlling impulse purchases.' : 'Good pace! You are using your budget wisely.';
+  summaryDiv.appendChild(adviceDiv);
+}
+
+/* -------------------------
+  Render weekly summary on open
+----------------------------*/
+function updateWeeklyOnOpen(){
+  if(!document.getElementById('weekly').classList.contains('hidden')){
+    generateWeeklyReport();
+  }
+}
+
+/* -------------------------
+  Update all UI pieces
+----------------------------*/
+function refreshUI(){
+  // budget displays
+  displayBudget.innerText = `₹${monthlyBudget.toLocaleString()}`;
+  displayRemaining.innerText = `₹${remainingBudget.toLocaleString()}`;
+  budgetSummary.innerText = `Remaining: ₹${remainingBudget.toLocaleString()}`;
+
+  // small inline remaining
+  remainInline.innerText = `₹${remainingBudget.toLocaleString()}`;
+
+  // recent tx
+  renderRecent();
+
+  // charts
+  buildCharts();
+
+  // weekly table if visible
+  generateWeeklyReport();
+
+  // clear feedback after a bit
+  setTimeout(()=>{ feedbackBox.classList.add('hidden'); }, 7000);
+}
+
+/* -------------------------
+  CSV Export utility
+----------------------------*/
+document.getElementById('exportCsv').addEventListener('click', ()=>{
+  if(!transactions.length){ alert('No transactions to export'); return; }
+  const header = ['date','type','category','amount','note'];
+  const rows = transactions.map(t=>[t.dateISO,t.type,`"${t.category}"`,t.amount,`"${(t.note||'').replace(/"/g,'""')}"`].join(','));
+  const csv = [header.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `transactions_${new Date().toISOString().substring(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+
+/* -------------------------
+  Initial load and setup
+----------------------------*/
+loadFromStorage();
+document.addEventListener('DOMContentLoaded', ()=>{
+  // default tab
+  openTab('dashboard');
+
+  // set budget input to current for convenience
+  budgetInput.value = monthlyBudget || '';
+
+  // initial render
+  refreshUI();
+
+  // hook up small sidebar tab clicks (they are LI elements without data-tab for clear)
+  document.querySelectorAll('.sidebar li[data-tab]').forEach(li=>{
+    li.addEventListener('click', ()=> openTab(li.dataset.tab));
+  });
+});
+
+// Update weekly view when page shown (also respond to tab clicks)
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=> {
+    if(btn.dataset.tab==='weekly') generateWeeklyReport();
+  });
+});
+document.querySelectorAll('.sidebar li[data-tab]').forEach(li=>{
+  li.addEventListener('click', ()=> {
+    if(li.dataset.tab==='weekly') generateWeeklyReport();
+  });
+});
+
+</script>
+
+</body>
+</html>

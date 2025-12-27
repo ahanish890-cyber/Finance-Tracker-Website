@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Fintrix</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="main-text">
+        <p>Track, Save, Grow</p>
+        <div id="main-text2">
+            <p>Roll-up and nesting on Income & Expense report</p>
+            <span><p>now available. </p></span>
+        </div>
+    </div>
+
+    <form id="loginForm" action="two.html">
+        <div class="form">
+            <h1>Login to Fintrix</h1>
+            <p>Don't have an account? <a href="sign.html">Sign up now</a></p>
+
+            <div class="input-container">
+                <i class="fa-solid fa-user"></i>
+                <input type="email" placeholder="Username or email" id="email">
+            </div>
+
+            <br>
+
+            <div class="input-container">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" placeholder="Password" id="password">
+            </div>
+
+            <br><br>
+
+            <input type="submit" value="LOGIN"><br><br>
+
+            
+        </div>
+    </form>
+
+    <!-- VALIDATION SCRIPT -->
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            // Email validation
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === "") {
+                alert("Please enter your email.");
+                e.preventDefault();
+                return;
+            } 
+            else if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address.");
+                e.preventDefault();
+                return;
+            }
+
+            // Password validation
+            if (password === "") {
+                alert("Please enter your password.");
+                e.preventDefault();
+                return;
+            } 
+            else if (password.length < 6) {
+                alert("Password must be at least 6 characters long.");
+                e.preventDefault();
+                return;
+            }
+
+            alert("Login Successful!");
+        });
+    </script>
+
+</body>
+
+</html>

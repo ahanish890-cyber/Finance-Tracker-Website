@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FINTRIX Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<style>
+    #regForm {
+        position: absolute;
+        top: 50px;
+        left: 1100px;
+        background-color: white;
+        height: 800px;
+        padding: 20px;
+        width: 300px;
+        border-radius: 10px;
+        border: 2px solid black;
+    }
+
+    body {
+        background-image: url("reg.png");
+    }
+
+    h2 {
+        text-align: center;
+        color: purple;
+
+    }
+
+    input[type="text"] {
+        border: 3px solid white;
+        outline: none;
+        padding: 10px;
+        width: 80%;
+        border-bottom: 2px solid purple;
+    }
+
+    input[type="email"] {
+        border: 3px solid white;
+        outline: none;
+        padding: 10px;
+        width: 80%;
+        border-bottom: 2px solid purple;
+    }
+
+    input[type="password"] {
+        border: 3px solid white;
+        outline: none;
+        padding: 10px;
+        border-bottom: 2px solid purple;
+        width: 80%;
+    }
+
+    input[type="date"] {
+        border: 3px solid white;
+        outline: none;
+        padding: 10px;
+        border-bottom: 2px solid purple;
+        width: 80%;
+    }
+
+    #country {
+        border: 2px solid purple;
+        display: block;
+        margin-top: 10px;
+        width: 80%;
+        height: 30px;
+    }
+    .but-a{
+        text-decoration: none;
+        color: white;
+        background-color: purple;
+    }
+
+  
+
+    #photo {
+
+        font-size: 18px;
+        color: purple;
+    }
+</style>
+
+<body>
+    <form id="regForm">
+        <h2>FINTRIX Registration</h2>
+
+        <div class="input-box">
+            <i class="fa fa-user"></i>
+            <input type="text" id="fullname" placeholder="Full Name">
+        </div>
+        <br>
+
+        <div class="input-box">
+            <i class="fa fa-envelope"></i>
+            <input type="email" id="email" placeholder="Email">
+        </div>
+        <br>
+
+        <div class="input-box">
+            <i class="fa fa-phone"></i>
+            <input type="text" id="mobile" maxlength="10" placeholder="Mobile Number">
+        </div>
+        <br>
+
+        <div class="input-box">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="password" placeholder="Password">
+        </div>
+        <br>
+
+        <div class="input-box">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="confirm" placeholder="Confirm Password">
+        </div>
+        <br>
+
+        <label>Date of Birth</label>
+        <br>
+        <div class="input-box">
+            <i class="fa fa-calendar"></i>
+            <input type="date" id="dob">
+        </div>
+        <br>
+
+        <label>Country</label>
+        <br>
+        <div class="input-box">
+            <i class="fa fa-globe"></i>
+            <select id="country">
+                <option value="">Select Country</option>
+                <option>India</option>
+                <option>USA</option>
+                <option>UK</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <br>
+
+        <div class="input-box">
+            <i class="fa fa-briefcase"></i>
+            <input type="text" id="occupation" placeholder="Occupation (optional)">
+        </div>
+        <br>
+
+        <div class="input-box">
+            <i class="fa fa-user-circle"></i>
+            <input type="text" id="username" placeholder="Username (optional)">
+        </div>
+        <br>
+
+        <div class="input-box">
+            <i class="fa fa-image"></i>
+            <input type="file" id="photo">
+        </div>
+
+        <br><br>
+        <p id="error" class="error"></p>
+        <a class="but-a" href="#">Register</a>
+       
+    </form>
+
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("fullname").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let mobile = document.getElementById("mobile").value.trim();
+            let pass = document.getElementById("password").value.trim();
+            let confirm = document.getElementById("confirm").value.trim();
+            let dob = document.getElementById("dob").value;
+            let country = document.getElementById("country").value;
+            let error = document.getElementById("error");
+
+            error.innerHTML = "";
+
+            if (name === "" || email === "" || mobile === "" || pass === "" || confirm === "" || dob === "" || country === "") {
+                error.innerHTML = "Please fill all required fields.";
+                return;
+            }
+
+
+            if (!/^\d{10}$/.test(mobile)) {
+                error.innerHTML = "Mobile number must be 10 digits.";
+                return;
+            }
+
+
+            if (pass !== confirm) {
+                error.innerHTML = "Passwords do not match.";
+                return;
+            }
+
+
+            if (pass.length < 6) {
+                error.innerHTML = "Password must be at least 6 characters.";
+                return;
+            }
+
+
+            let birth = new Date(dob);
+            let age = new Date().getFullYear() - birth.getFullYear();
+            if (age < 18) {
+                error.innerHTML = "You must be 18 or older.";
+                return;
+            }
+
+            alert("Registration Successful!");
+        }
+    </script>
+
+</body>
+
+</html>
