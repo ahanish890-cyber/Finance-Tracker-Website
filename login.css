@@ -1,84 +1,73 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
 body {
-    background-image: url("login.png");
-    font-family: 'Poppins', sans-serif;
-
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-#main-text {
-    position: absolute;
-    color: #fff;
-    top: 450px;
-    left: 300px;
-    font-size: 40px;
+.bg-blur {
+  position: fixed;
+  inset: 0;
+  background: url('sign.jpeg') center/cover;
+  filter: blur(4px);
+  z-index: -1;
 }
 
-#main-text2 {
-    background-color: #fff;
-    opacity: .8;
-    font-size: medium;
-    color: black;
-    padding: 15px;
-    border-radius: 10px;
-    width: 400px;
+.login-card {
+  background: white;
+  padding: 40px;
+  width: 380px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
 }
 
-form {
-    background-color: white;
-    height: auto;
-    width: 350px;
-    margin-left: 950px;
-    margin-top: 150px;
-    padding: 30px;
-    border-radius: 10px;
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #0f766e;
 }
 
-h1 {
-    color: #6A1B9A;
-    text-align: center;
+.input-group {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #ddd;
+  margin-bottom: 25px;
 }
 
-.form p {
-    font-size: medium;
-    text-align: center;
-    margin-bottom: 20px;
+.input-group i {
+  margin-right: 10px;
+  color: #0f766e;
 }
 
-.form a {
-    color: blue;
+.input-group input {
+  border: none;
+  outline: none;
+  width: 100%;
 }
 
-input[type="email"] {
-    border: 3px solid white;
-    outline: none;
-    padding: 10px;
+button {
+  width: 100%;
+  padding: 14px;
+  background: #0f766e;
+  color: white;
+  border: none;
+  border-radius: 30px;
 }
 
-input[type="password"] {
-    border: 3px solid white;
-    outline: none;
-    padding: 10px;
-    width: 80%;
+.error {
+  text-align: center;
+  margin-bottom: 15px;
+  color: red;
 }
 
-.input-container {
-    margin-left: 10px;
-    border-bottom: 2px solid #6A1B9A;
-}
-
-input[type="checkbox"] {
-    margin-top: 40px;
-}
-
-input[type="submit"] {
-    background-color: #6A1B9A;
-    color: #fff;
-    width: 90%;
-    padding: 15px;
-    font-size: 1.2rem;
-    margin-left: 18px;
-    border-radius: 30px;
-}
-
-#forgot {
-    margin-left: 5px
+.link {
+  text-align: center;
+  margin-top: 15px;
 }

@@ -1,87 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Fintrix</title>
-    <link rel="stylesheet" href="login.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Fintrix</title>
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
-    <div id="main-text">
-        <p>Track, Save, Grow</p>
-        <div id="main-text2">
-            <p>Roll-up and nesting on Income & Expense report</p>
-            <span><p>now available. </p></span>
-        </div>
-    </div>
 
-    <form id="loginForm" action="two.html">
-        <div class="form">
-            <h1>Login to Fintrix</h1>
-            <p>Don't have an account? <a href="sign.html">Sign up now</a></p>
+<div class="bg-blur"></div>
 
-            <div class="input-container">
-                <i class="fa-solid fa-user"></i>
-                <input type="email" placeholder="Username or email" id="email">
-            </div>
+<form class="login-card" id="loginForm">
+  <h2>Login</h2>
 
-            <br>
+  <div class="input-group">
+    <i class="fa-solid fa-envelope"></i>
+    <input type="email" id="email" placeholder="Email">
+  </div>
 
-            <div class="input-container">
-                <i class="fa-solid fa-lock"></i>
-                <input type="password" placeholder="Password" id="password">
-            </div>
+  <div class="input-group">
+    <i class="fa-solid fa-lock"></i>
+    <input type="password" id="password" placeholder="Password">
+  </div>
 
-            <br><br>
+  <p class="error" id="errorMsg"></p>
 
-            <input type="submit" value="LOGIN"><br><br>
+  <button type="submit">Login</button>
 
-            
-        </div>
-    </form>
+  <p class="switch">
+    Don’t have an account?
+    <a href="sign.html">Sign up</a>
+  </p>
+</form>
 
-    <!-- VALIDATION SCRIPT -->
-    <script>
-        document.getElementById("loginForm").addEventListener("submit", function (e) {
+<script>
+const form = document.getElementById("loginForm");
+const errorMsg = document.getElementById("errorMsg");
 
-            let email = document.getElementById("email").value.trim();
-            let password = document.getElementById("password").value.trim();
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  errorMsg.textContent = "";
+  errorMsg.style.color = "red";
 
-            // Email validation
-            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
 
-            if (email === "") {
-                alert("Please enter your email.");
-                e.preventDefault();
-                return;
-            } 
-            else if (!emailPattern.test(email)) {
-                alert("Please enter a valid email address.");
-                e.preventDefault();
-                return;
-            }
+  if (!email || !password) {
+    errorMsg.textContent = "All fields are required";
+    return;
+  }
 
-            // Password validation
-            if (password === "") {
-                alert("Please enter your password.");
-                e.preventDefault();
-                return;
-            } 
-            else if (password.length < 6) {
-                alert("Password must be at least 6 characters long.");
-                e.preventDefault();
-                return;
-            }
+  const storedUser = localStorage.getItem("fintrixUser");
 
-            alert("Login Successful!");
-        });
-    </script>
+  if (!storedUser) {
+    errorMsg.textContent = "No account found. Please sign up.";
+    return;
+  }
+
+  const user = JSON.parse(storedUser);
+
+  if (email !== user.email) {
+    errorMsg.textContent = "Email not registered";
+    return;
+  }
+
+  if (password !== user.password) {
+    errorMsg.textContent = "Incorrect password";
+    return;
+  }
+
+  localStorage.setItem("fintrixLoggedIn", "true");
+  window.location.href = "two.html";
+});
+</script>
 
 </body>
-
 </html>
