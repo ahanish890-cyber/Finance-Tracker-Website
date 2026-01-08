@@ -1,80 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | Fintrix</title>
-  <link rel="stylesheet" href="login.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <title>Fintrix Login</title>
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f3f4f6;
+    }
+
+    .container {
+      width: 900px;
+      height: 540px;
+      background: #fff;
+      border-radius: 20px;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.15);
+    }
+
+    /* LEFT PANEL (SAME AS SIGNUP) */
+    .left {
+      width: 45%;
+      padding: 40px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #ffffff;
+      position: relative;
+    }
+
+    .left::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 180px;
+      background: #0ea5a4;
+      border-radius: 50%;
+      top: -60px;
+      right: -2px;
+      opacity: 0.5;
+    }
+
+    .left::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: #0ea5a4;
+      border-radius: 50%;
+      bottom: -100px;
+      left: -100px;
+      opacity: 0.5;
+    }
+
+    .brand {
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 50px;
+    }
+
+    .headline {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .desc {
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 300px;
+      margin-bottom: 120px;
+    }
+
+    /* RIGHT PANEL */
+    .right {
+      width: 55%;
+      padding: 50px 60px;
+    }
+
+    .right h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: #0f766e;
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .field input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #14b8a6;
+    }
+
+    /* LOGIN BUTTON AS LINK */
+    .login-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #14b8a6);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .login-btn:hover {
+      opacity: 0.95;
+    }
+
+    #msg {
+      margin-top: 14px;
+      font-size: 14px;
+      text-align: center;
+      color: red;
+    }
+
+    .footer-text {
+      margin-top: 20px;
+      font-size: 14px;
+      text-align: center;
+      color: #374151;
+    }
+
+    .footer-text a {
+      color: #2563eb;
+      font-weight: 500;
+      text-decoration: none;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="bg-blur"></div>
+  <div class="container">
 
-<form class="login-card" id="loginForm">
-  <h2>Login</h2>
+    <!-- LEFT -->
+    <div class="left">
+      <div class="brand">FINTRIX</div>
 
-  <div class="input-group">
-    <i class="fa-solid fa-envelope"></i>
-    <input type="email" id="email" placeholder="Email">
+      <div class="headline">
+        Welcome back to Fintrix.
+      </div>
+
+      <p class="desc">
+        Access your secure financial dashboard and continue making smarter decisions.
+      </p>
+
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <h2>Login</h2>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="Enter your email">
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter your password">
+        </div>
+
+        <!-- LOGIN BUTTON -->
+        <a href="two.html" class="login-btn" id="loginBtn">Login</a>
+
+        <div id="msg"></div>
+      </form>
+
+      <!-- ✅ SIGNUP LINK -->
+      <div class="footer-text">
+        Don’t have an account?
+        <a href="sign.html">Sign up</a>
+      </div>
+    </div>
+
   </div>
 
-  <div class="input-group">
-    <i class="fa-solid fa-lock"></i>
-    <input type="password" id="password" placeholder="Password">
-  </div>
+  <!-- SCRIPT (FULL VALIDATION) -->
+  <script>
+    const loginBtn = document.getElementById("loginBtn");
+    const msg = document.getElementById("msg");
 
-  <p class="error" id="errorMsg"></p>
+    loginBtn.addEventListener("click", function (e) {
+      e.preventDefault();
 
-  <button type="submit">Login</button>
+      msg.textContent = "";
+      msg.style.color = "red";
 
-  <p class="switch">
-    Don’t have an account?
-    <a href="sign.html">Sign up</a>
-  </p>
-</form>
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
 
-<script>
-const form = document.getElementById("loginForm");
-const errorMsg = document.getElementById("errorMsg");
+      if (!email || !password) {
+        msg.textContent = "All fields are required";
+        return;
+      }
 
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  errorMsg.textContent = "";
-  errorMsg.style.color = "red";
+      const storedUser = JSON.parse(localStorage.getItem("fintrixUser"));
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
+      if (!storedUser) {
+        msg.textContent = "No account found. Please sign up.";
+        return;
+      }
 
-  if (!email || !password) {
-    errorMsg.textContent = "All fields are required";
-    return;
-  }
+      if (email !== storedUser.email || password !== storedUser.password) {
+        msg.textContent = "Invalid email or password";
+        return;
+      }
 
-  const storedUser = localStorage.getItem("fintrixUser");
+      msg.style.color = "green";
+      msg.textContent = "Login successful";
 
-  if (!storedUser) {
-    errorMsg.textContent = "No account found. Please sign up.";
-    return;
-  }
-
-  const user = JSON.parse(storedUser);
-
-  if (email !== user.email) {
-    errorMsg.textContent = "Email not registered";
-    return;
-  }
-
-  if (password !== user.password) {
-    errorMsg.textContent = "Incorrect password";
-    return;
-  }
-
-  localStorage.setItem("fintrixLoggedIn", "true");
-  window.location.href = "two.html";
-});
-</script>
+      setTimeout(() => {
+        window.location.href = "two.html";
+      }, 1000);
+    });
+  </script>
 
 </body>
+
 </html>

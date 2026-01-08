@@ -270,7 +270,7 @@
 
 <body>
 
-  
+
 
   <aside class="sidebar">
     <h2><i class="fa-solid fa-wallet"></i> Finance Tracker</h2>
@@ -280,6 +280,9 @@
       <li data-tab="weekly"><i class="fa-solid fa-calendar-week"></i> Weekly Report</li>
       <li id="clearStorage" style="margin-top:20px;color:#f8d7da;cursor:pointer"><i class="fa-solid fa-trash"></i> Clear
         All Data</li>
+      <li id="deleteAccount" style="margin-top:10px;color:#ef4444;cursor:pointer">
+        <i class="fa-solid fa-user-slash"></i> Delete Account
+      </li>
     </ul>
 
     <div style="margin-top:24px">
@@ -294,19 +297,19 @@
 
 
   <main class="main">
-  <header>
-  <h1>Personal Finance Dashboard</h1>
+    <header>
+      <h1>Personal Finance Dashboard</h1>
 
-  <div style="display:flex;gap:10px;align-items:center">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
-      <button class="tab-btn" data-tab="add">Add Transaction</button>
-      <button class="tab-btn" data-tab="weekly">Weekly Report</button>
-    </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+          <button class="tab-btn" data-tab="add">Add Transaction</button>
+          <button class="tab-btn" data-tab="weekly">Weekly Report</button>
+        </div>
 
-    <button id="logoutBtn" style="background:#ef4444">Logout</button>
-  </div>
-</header>
+        <button id="logoutBtn" style="background:#ef4444">Logout</button>
+      </div>
+    </header>
 
 
     <section id="dashboard" class="page">
@@ -493,10 +496,11 @@
       const d = new Date(iso);
       return d.toLocaleDateString();
     }
-document.getElementById("logoutBtn").addEventListener("click", () => {
-  localStorage.removeItem("fintrixLoggedIn");
-  window.location.replace("login.html");
-});
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("fintrixLoggedIn");
+      window.location.replace("index.html");
+    });
+
 
     /* -------------------------
       Budget UI
@@ -866,6 +870,25 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
         if (li.dataset.tab === 'weekly') generateWeeklyReport();
       });
     });
+    document.getElementById("deleteAccount").addEventListener("click", () => {
+  const confirmDelete = confirm(
+    "This will permanently delete your account and all data. This action cannot be undone.\n\nAre you sure?"
+  );
+
+  if (!confirmDelete) return;
+
+  // Remove all stored data
+  localStorage.removeItem("fintrixUser");
+  localStorage.removeItem("fintrixLoggedIn");
+  localStorage.removeItem("pf_transactions_v1");
+  localStorage.removeItem("pf_budget_v1");
+
+  alert("Your account has been deleted successfully.");
+
+  // Redirect to home page
+  window.location.replace("index.html");
+});
+
 
   </script>
 

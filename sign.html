@@ -1,87 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Up | Fintrix</title>
-  <link rel="stylesheet" href="login.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <title>Signup UI</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+    }
+
+    .bg-blur {
+      position: fixed;
+      inset: 0;
+      background: url('sign.jpeg') center/cover;
+      filter: blur(4px);
+      z-index: -1;
+    }
+
+    .container {
+      width: 900px;
+      height: 600px;
+      background: #fff;
+      border-radius: 18px;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .left {
+      width: 45%;
+      padding: 40px;
+      background: linear-gradient(135deg, #0f766e, #0ea5a4);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 150px;
+      background: #facc15;
+      border-radius: 50%;
+      top: -60px;
+      right: -60px;
+      opacity: 0.5;
+    }
+
+    .left::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: #0ea5a4;
+      border-radius: 50%;
+      bottom: -100px;
+      left: -100px;
+      opacity: 0.5;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      margin-bottom: 40px;
+    }
+
+    .invite {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .invite span {
+      font-weight: 300;
+    }
+
+    .desc {
+      font-size: 14px;
+      opacity: 0.9;
+      line-height: 1.6;
+      margin-bottom: 80px;
+    }
+
+    .signin {
+      font-size: medium;
+    }
+
+    .signin a {
+      color: rgb(18, 18, 150);
+      font-size: medium;
+      text-decoration: none;
+      margin-left: 5px;
+      font-weight: 600;
+      transition: .3s;
+    }
+    .signin a:hover{
+      color: white;
+      font-weight: 600;
+    }
+    .right {
+      width: 55%;
+      padding: 40px 60px;
+    }
+
+    .right h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #0f766e;
+    }
+
+    label {
+      font-size: 13px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #14b8a6);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 13px;
+      color: #9ca3af;
+      margin: 15px 0;
+    }
+
+
+    #errorMsg {
+      margin-top: 10px;
+      font-size: 14px;
+      text-align: left;
+      margin-bottom: 5px;
+    }
+
+    .switch {
+      text-align: center;
+    }
+
+    .switch a {
+      text-decoration: none;
+      color: blue;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="bg-blur"></div>
+  <div class="container">
+    <!-- LEFT -->
+    <div class="left">
+      <div class="brand">
+        <p>Fintrix</p>
+      </div>
 
-<form class="login-card" id="signupForm">
-  <h2>Create Account</h2>
+      <div class="invite">
+      Sign Up Fintrix <span>right now.</span>
+      </div>
 
-  <div class="input-group">
-    <i class="fa-solid fa-user"></i>
-    <input type="text" id="name" placeholder="Full Name">
+      <p class="desc">
+        Fintrix powers secure, intelligent decisions.<br>
+        We invite you to join the tribe.
+      </p>
+
+      <div class="signin">
+        Already have an account?
+        <a href="login.html">Log in</a>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <h2>Sign up</h2>
+
+      <div id="errorMsg"></div>
+
+      <!-- FORM -->
+      <form id="signupForm">
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Email address</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+
+        <label>Confirm password</label>
+        <input type="password" id="confirm" placeholder="Confirm password">
+
+        <button class="btn" type="submit">Sign up →</button>
+
+
+      </form>
+
+    </div>
   </div>
 
-  <div class="input-group">
-    <i class="fa-solid fa-envelope"></i>
-    <input type="email" id="email" placeholder="Email">
-  </div>
+  <!-- YOUR SCRIPT -->
+  <script>
+    const form = document.getElementById("signupForm");
+    const errorMsg = document.getElementById("errorMsg");
 
-  <div class="input-group">
-    <i class="fa-solid fa-lock"></i>
-    <input type="password" id="password" placeholder="Password">
-  </div>
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      errorMsg.textContent = "";
+      errorMsg.style.color = "red";
 
-  <div class="input-group">
-    <i class="fa-solid fa-lock"></i>
-    <input type="password" id="confirm" placeholder="Confirm Password">
-  </div>
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const confirm = document.getElementById("confirm").value.trim();
 
-  <p class="error" id="errorMsg"></p>
+      if (!name || !email || !password || !confirm) {
+        errorMsg.textContent = "All fields are required";
+        return;
+      }
 
-  <button type="submit">Sign Up</button>
-</form>
+      if (password !== confirm) {
+        errorMsg.textContent = "Passwords do not match";
+        return;
+      }
 
-<script>
-const form = document.getElementById("signupForm");
-const errorMsg = document.getElementById("errorMsg");
+      const existingUser = localStorage.getItem("fintrixUser");
+      if (existingUser) {
+        errorMsg.textContent = "Account already exists. Please login.";
+        return;
+      }
 
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  errorMsg.textContent = "";
-  errorMsg.style.color = "red";
+      const user = { name, email, password };
+      localStorage.setItem("fintrixUser", JSON.stringify(user));
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
-  const confirm = document.getElementById("confirm").value.trim();
+      errorMsg.style.color = "green";
+      errorMsg.textContent = "Account created successfully";
 
-  if (!name || !email || !password || !confirm) {
-    errorMsg.textContent = "All fields are required";
-    return;
-  }
-
-  if (password !== confirm) {
-    errorMsg.textContent = "Passwords do not match";
-    return;
-  }
-
-  const existingUser = localStorage.getItem("fintrixUser");
-  if (existingUser) {
-    errorMsg.textContent = "Account already exists. Please login.";
-    return;
-  }
-
-  const user = { name, email, password };
-  localStorage.setItem("fintrixUser", JSON.stringify(user));
-
-  errorMsg.style.color = "green";
-  errorMsg.textContent = "Account created successfully";
-
-  setTimeout(() => {
-    window.location.href = "login.html";
-  }, 1200);
-});
-</script>
-
-
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1200);
+    });
+  </script>
 </body>
+
 </html>
